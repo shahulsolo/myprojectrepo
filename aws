@@ -1,0 +1,40 @@
+Python coding skills have grown in demand in recent years. To aid you in developing your Python programming skills, we have curated 30 cool Python tricks you could use to improve your code. Try to learn one every day for the next 30 days, and check out our Python best practices post to ensure your code is best-in-class. 
+
+If your Python skills are not up to scratch, you can also sharpen them up with our Python Programming skill track.
+
+Sequence & Data Structure Tricks
+#1 Slicing
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+⌄
+a = "Hello World!"
+print(a[::-1])
+
+"""
+!dlroW olleH
+"""
+
+
+Run code
+Explain code
+Powered by
+Slicing is a feature in Python that relies on indexing to allow users to access a subset of a sequence. An index is simply the position of an element in a sequence. If the sequence type is mutable, you can use slicing to extract and modify data. 
+
+Note: We may also use slicing on an immutable sequence, but trying to modify the slice will raise a TypeError. 
+
+The format in which slices are implemented is: sequence[start:stop:step]. If no values are specified in the start, stop, and step parameters, then the sequence will implement the defaults. The defaults are: 
+
+"start" defaults to 0 
+"stop" defaults to the length of the sequence
+"step" defaults to 1 if they are not specified. 
+When provided with sequence[start:stop] the elements returned will be from the starting index up to the stop - 1 (the stop index is not included). 
+
+We can also pass negative indices, which may be used to reverse the sequence. For example, in a list of 4 elements, the 0th index is also the -4 index, and the last index is also -1. In the example code above, this knowledge was applied to the step parameter of the sequence. Consequently, the string was printed backward, starting from the end of the sequence to index 0.   
+
+#2 Inplace swap / simultaneous assignment
+
