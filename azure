@@ -1,0 +1,277 @@
+If your initial impression was that the value of b would be 7 instead of 12, you have fallen into the trap of in-place swapping. 
+
+In Python, we can unpack iterables to variables in a single assignment using automatic unpacking. For instance: 
+
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+⌄
+a, b, c = [1, 2, 3]
+print(a)
+print(b)
+print(c)
+
+"""
+1
+2
+3
+"""
+
+
+Run code
+Explain code
+Powered by
+We can also collect several values into a single variable using * – this Python trick is called packing. Below is an example of packing.  
+
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+⌄
+a, *b = 1, 2, 3
+print(a, b)
+"""
+1 [2, 3]
+"""
+
+
+Run code
+Explain code
+Powered by
+Combining automatic packing and unpacking gives rise to a technique known as simultaneous assignment. We can use simultaneous assignment to assign a series of values to a series of variables.
+
+#3 List vs. tuples 
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+⌄
+import sys
+
+a = [1, 2, 3, 4, 5]
+b = (1, 2, 3, 4, 5)
+
+print(f"List size: {sys.getsizeof(a)} bytes")
+print(f"Tuple size: {sys.getsizeof(b)} bytes")
+
+"""
+List size: 52 bytes
+Tuple size: 40 bytes
+"""
+
+
+Run code
+Explain code
+Powered by
+Most Python programmers are familiar with the list data structure. The same can't be said of tuples. They're both iterables, allow indexing, and permit storage of heterogeneous data types. But there are situations in which the use of a tuple may be preferred over a list. 
+
+First of all, lists are mutable, which means we can modify them as we wish: 
+
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+7
+⌄
+a = [1,2,3,4,5]
+a[2] = 8
+print(a)
+
+"""
+[1,2,8,4,5]
+"""
+
+
+Run code
+Explain code
+Powered by
+Tuples, on the other hand, are immutable, which means trying to modify them will raise a TypeError. 
+
+For this reason, tuples are more memory efficient since Python can allocate the right memory block required for the data. In contrast, in a list, extra memory has to be allocated just in case we extend it - this is called dynamic memory allocation. 
+
+TLDR; In scenarios where you do not want the data to be changed, then a tuple data structure should be preferred over a list for memory reasons. Tuples are also faster than lists. 
+
+Learn more about Python Data Structures in this tutorial. 
+
+#4 Generators
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+⌄
+a = [x * 2 for x in range(10)]
+b = (x * 2 for x in range(10))
+
+print(a)
+print(b)
+
+"""
+[0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+<generator object <genexpr> at 0x7f61f8808b50>
+"""
+
+
+Run code
+Explain code
+Powered by
+List comprehensions are the pythonic way of creating a list from another iterable - It's much faster than using a for loop. But what happens if you accidentally change the brackets from [] to ()? You get a generator object.
+
+In Python, rounded brackets with list comprehension logic create what is known as a generator object. Generators are a special kind of iterable. Unlike lists, they do not store their items. Instead, they store instructions to generate each element in order and the current state of iterations.
+
+Each element is only generated upon request using a technique called lazy evaluation. The main benefit of this Python tip using a generator is that it uses less memory since the entire sequence is not built at once. 
+
+#5 Aliasing 
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+⌄
+a = [1, 2, 3, 4 ,5]
+b = a
+
+# Change the 4th index in b
+b[4] = 7
+
+print(id(a))
+print(id(b))
+print(a) # Remember we did not explicitly make changes to a.
+
+"""
+15136008
+15136008
+[1, 2, 3, 4, 7]
+"""
+
+
+Run code
+Explain code
+Powered by
+Python is an object-oriented programming language - everything is an object. Thus, assigning an object to an identifier is creating a reference to the object. 
+
+When we assign one identifier to another identifier, we end up with two identifiers that reference the same object. This is a concept known as aliasing. Changes in one alias will affect the other. Sometimes this behavior is desired, but often, it catches us off guard. 
+
+One way around it is to refrain from aliasing when using mutable objects. Another solution could be to create a clone of the original object rather than a reference. 
+
+The most straightforward way to create a clone is to leverage slicing: 
+
+b = a[:] 
+
+Explain code
+Powered by
+This will create a new reference to a list object in the b identifier. 
+
+You could devise many other solutions, like calling list(a) when assigning the data to another identifier and using the copy() method. 
+
+#6 The ‘not’ operator
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+⌄
+a = []
+print(not a)
+
+"""
+True
+"""
+
+
+Run code
+Explain code
+Powered by
+Our next Python tip is the easiest way to check if your data structure is empty by using the not operator. Python's built-in not is a logical operator that returns True if the expression is not true, or else it will return False – it inverts the truth value of Boolean expressions and objects.  
+
+Another way you may see it used is in an if statement: 
+
+if not a:
+    # do something... 
+
+Explain code
+Powered by
+When a is True then the not operator will return False, and vice versa. 
+
+It's tricky to wrap your head around, so give it a go.
+
+String & Output Tricks
+#7 F-strings
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+7
+8
+⌄
+first_name = "John"
+age = 19
+
+print(f"Hi, I'm {first_name} and I'm {age} years old!")
+
+"""
+Hi, I'm John and I'm 19 years old!
+"""
+
+
+Run code
+Explain code
+Powered by
+Occasionally, we may need to format a string object; Python 3.6 introduced a cool feature called f-strings to simplify this process. It helps to understand how strings were formatted before the new release to appreciate the new method better. 
+
+Here's how strings used to be formatted: 
+
+Learn-by-Example editor, press Tab to Enter. Press Escape and then Tab or Shift+Tab to navigate out.
+1
+2
+3
+4
+5
+6
+7
+8
+⌄
